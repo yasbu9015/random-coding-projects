@@ -1,0 +1,53 @@
+why?
+I want to create my own tool to export ao3 fics to epub again while download isn't available
+And also random coding projects that will give me experience programming and using documentation
+And also i'm not creative enough to make my own thing
+And also i'm bored asffff
+
+https://stackoverflow.com/questions/3454894/how-to-programmatically-convert-html-to-epub
+^^ main source of info
+
+Steps (from source 1):
+1. convert html to xhtml
+2. copy files into directorty structure that follows epub format
+3. zip directory structure and name with .epub extension
+
+what is epub format? - https://www.jedisaber.com/eBooks/formatsource.shtml
+
+Notes:
+    - source docs should have .XHTML extension
+    - <p> for paragraph
+    - <h1> (or any heading tags, but recommended use <h1> for all title and chapter headings)
+    - <li> or <ol> for any lists
+    - <a> for hyperlinks
+    - adding bookmarks --> link in chap01.xhtml to a thing in chap02.xhtml
+        - <a name="NAME"></a> <-- in chap02.xhtml right above where we want link to go
+        - <a href = "chap02.xhtml#NAME">Link Text</a> <-- in chap01.xhtml
+    - adding bookmark --> link in chap01.xhtml to a thing in chap01.xhtml
+        - <a href="#BookmarkName">Link Text</a>
+
+    - OEBPS FOLDER -- recommended folder for book content
+        - Images folder -- images go here (duh)
+        - Styles folder -- visual formatting (stylesheet.css defines all styles and classes used in book)
+        - Text folder -- as many text files as there are chapters in the book
+        - content.opf -- list of all files in .epub container, stores meta data info, degines order of files
+            - dc:title - Title of the book
+            - dc:language - identifies the language used in the book content
+            - dc:identifier - the books unique ID (usually ISBN?)
+            - manifest -- listing of hte files in the .epub container and file type
+            - spine -- the reading order of the contents
+        - toc.ncx -- table of contents
+
+converting html to xhtml -- using lxml library (not gonna revinvent the wheel totally lol)
+
+
+<h1>the important part</h1>
+    <div class="byline">by <a rel="author" href="https://archiveofourown.org/users/nanatsuyu/pseuds/nanatsuyu">nanatsuyu</a></div>
+      <p>Summary</p>
+      <blockquote class="userstuff"><p>Aaron hangs up on sleep too soon, focusing on the tone he doesn’t hear often from Kevin. “Whaddya mean?”</p><p>“This,” he shrugs, pulling Aaron up with the gesture. “It’s nice.” </p><p>“Trying to say you enjoy my company, Day?” His words slur around his smile and he’s glad Kevin can’t see him. </p><p>Aaron isn’t all that surprised that when Kevin answers simply, the way he does when he doesn’t feel he needs to explain anything, his answer is resolute. “I do.”</p><p>or</p><p>A handful of times Aaron thinks he's just a little fond of Kevin too.</p></blockquote>
+
+      <p>Notes</p>
+        <blockquote class="userstuff"><p>HI MER!!! I was so happy to see your name in the email list and I hope I do the boys justice &lt;3</p><p>(For the aftg 2021 spring exchange!)</p></blockquote>
+        <div class="endnote-link">
+          See the end of the work for <a href="#endnotes">more notes</a>
+        </div>
