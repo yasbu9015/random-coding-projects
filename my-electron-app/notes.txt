@@ -1,0 +1,18 @@
+think about it... crush and mannequin challenge....
+mannequin challenge with crush's beat???? think about it..
+
+Using Preload Scripts:
+
+*What is a preload script?* Node.js built-ins that run web pages and don't run Node.js by  default for security reasons
+- preload scripts are injected before a web page loads in the renderer
+- can define global objects to add featuers to renderer that require privileged access (contextBridge API)
+- not possible to access Node.js APIs directly from the renderer process, nor the HTML doc object model from the main process
+    - solution? use electrons ipcMain and ipcRenderer modules for inter-process communication (IPC)
+    - to send message from web page to main process, can set up ipcMain.handle (main process handler) and then expose function that calls ipcRenderer.invoke to trigger the handler in preload script 
+
+steps to creating an electron app (basic):
+1. start by mkdir name-of-project
+2. cd name-of-project
+3. npm init
+3.5. go through creation of package.json --> make main file main.js
+4. npm install electron --save-dev --> installs other necessary packages
