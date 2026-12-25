@@ -85,6 +85,7 @@
         font-size: 1.5rem;
         color: #9d8189;
         position: fixed;
+        margin: 5px;
         top: 0;
     }
     .window-controls {
@@ -97,14 +98,66 @@
         padding: 5 px;
         cursor: pointer;
     }
-    /* .playerImg {
+
+    .controlBtns button{
+      background: transparent;
+      border:none;
+      cursor: pointer;
+      margin: 0 auto;
+    }
+    .songImg {
         width: 250px;
         height: 250px;
         border: 2px solid #ffcad4;
         background-color: #fff;
-        margin-left: 40px;
-        margin-top: 50px;
+        margin: 5px auto;
+    }
+    .progress-container {
+        height: 5px;
+        margin: 0 auto;
+        width: 80%;
+        background-color: #9d8189;
+    }
+    .progress-bar, input[type="range"] {
+          width: 100%;
+          height: 100%;
+    }
+
+    .progress-bar {
+        background-color: #ffcad4;
+        /* this is probably where i add the star... hmm... */
+    }
+    .volume-container {
+        /* flex: 1; */
+        display: flex;
+        height: 7px;
+        margin-top: 15px;
+        width: 20%;
+        align-items: center;
+        gap: 6px;
+        justify-self: left;
+    }
+    .volume-container>svg {
+        height: 2rem;
+    }
+    #volumeControl {
+      accent-color: #ffcad4;
+      cursor: pointer;
+      background-color: #9d8189;
+    }
+    /* .controlRow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     } */
+    .controlBtns {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background-color: transparent;
+    }
     /* button:hover:not(:disabled) {
       background: #0ff;
       color: #000;
@@ -123,13 +176,52 @@
         </button>
     </div>
     <h1>music player</h1>
-    <button id="openFile">open file</button>
+    <button id="openFolder">open folder</button>
+    <div class="songImg"></div>
+    <h2 id="songTitle"></h2>
+    <h3 id="songArtist"></h3>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
     <p></p>
-    <button id="previous">prev</button>
-    <button id="playPause" disabled>play</button>
-    <button id="next">next</button>
+    <!-- <div class ="controlrow"> -->
+    <div class="volume-container">
+      <svg class = "w-6 h-6 text-gray-800 dark:text-white" 
+            aria-hidden="true" 
+            xmlns="http://www.w3.org/2000/svg"
+            fill = "#9d8189"
+            viewBox = "0 0 24 24">
+            <path d="M13 6a2 2 0 0 0-3.3-1.5l-4 3.4H4a2 2 
+                      0 0 0-2 2V14c0 1.2.9 2 2 2h1.6l4.1 
+                      3.5A2 2 0 0 0 13 18V6Z" />
+                <path fill-rule="evenodd"
+                    d="M14.8 7.7a1 1 0 0 1 1.4 0 6.1 6.1 0 
+                      0 1 0 8.6 1 1 0 0 1-1.3 0 1 1 0 0 1 
+                      0-1.5 4 4 0 0 0-.1-5.7 1 1 0 0 1 0-1.4Z"
+                    clip-rule="evenodd" />
+                <path fill-rule="evenodd"
+                    d="M17.7 4.8a1 1 0 0 1 1.4 0 10.2 10.2 
+                      0 0 1 0 14.4 1 1 0 0 1-1.4 0 1 1 0 0 
+                      1 0-1.4 8.2 8.2 0 0 0 0-11.6 1 1 0 0 1 0-1.4Z"
+                    clip-rule="evenodd" />
+            </svg>
+            <input type="range" min="0" max="1" 
+                  step="0.1" value="1" id="volumeControl" />
+    </div>
+    <div class="controlBtns">
+      <button id="previous">
+        <img src="images/prev.png" width=50 height="38">
+      </button>
+      <button id="playPause" disabled>
+        <img src="images/playPauseBtn.png" width=64 height="48">
+      </button>
+      <button id="next">
+        <img src="images/next.png" width=50 height="38">
+      </button>
+    </div>
+    <!-- </div> -->
+
     <div id="time">00:00 / 00:00</div>
-    <div class="playerImg"></div>
 
   <script src="app.js"></script>
 </body>

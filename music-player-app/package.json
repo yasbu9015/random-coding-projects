@@ -16,6 +16,8 @@
   },
   "devDependencies": {
     "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "music-metadata": "^13.7.0"
   }
 }
-

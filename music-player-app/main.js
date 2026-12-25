@@ -1,5 +1,6 @@
 const {app, BrowserWindow, ipcMain, dialog} = require('electron')
 const path = require('path');
+const fs = require('fs');
 
 const createWindow = () => {
     const win = new BrowserWindow({
@@ -31,6 +32,23 @@ const createWindow = () => {
 
 app.whenReady().then(() => {
     createWindow()
+});
+
+// not my work :(
+ipcMain.handle('dialog:openFolder', async () => {
+    const { canceled, filePaths } = await dialog.showOpenDialog({
+        properties: ['openDirectory']
+    });
+
+    if (canceled || filePaths.length === 0) return [];
+
+    const folderPath = filePaths[0];
+    const files = fs.readdirSync(folderPath);
+
+    const audioExtensions = ['.mp3', '.m4a'];
+    return files
+        .filter(file => audioExtensions.includes(path.extname(file).toLowerCase()))
+        .map(file => path.join(folderPath, file));
 });
 
 ipcMain.on('min-app', () => {
