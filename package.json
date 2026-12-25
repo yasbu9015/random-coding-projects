@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "electron": "^45.8.2",
     "http-proxy-middleware": "^4.2.2"
   }
 }

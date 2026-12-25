@@ -1,2 +1,17 @@
 main source code inspiration: https://github.com/polidario/audio-player-electron/blob/main/index.js
 used for opening files 
+
+TODO:
+- figure out wtf is going on with the buttons,, how to align volume with play/pause prev next buttons
+- draw out all components on csp bruhhhh
+- connect everything in figma --> get css --> make it look nice :p
+- make play button switch to paused/play when playing
+- change colors of buttons when they are hovered/clicked
+- use music-metadata to add pictures, titles, artists 
+- include name of folder 
+
+long term todos:
+- take base design and make it a currently playing widget for spotify
+- draw sprite of myself and put in player
+- make a little dress-up game for sprite-me!
+- etc.etc.etc. :D
