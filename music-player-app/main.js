@@ -1,0 +1,45 @@
+const {app, BrowserWindow, ipcMain, dialog} = require('electron')
+const path = require('path');
+
+const createWindow = () => {
+    const win = new BrowserWindow({
+        width: 350,
+        height: 500,
+        resizable: false,
+        frame: false,
+        webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
+            contextIsolation: true, // figure out what this does
+            nodeIntegration: false, // this too lol
+        }
+    })
+
+   win.loadFile('index.html')
+   win.removeMenu() // gets rid of menu bar in popout
+   ipcMain.handle('dialog:openFile', async () => {
+        const {canceled, filePaths} = await dialog.showOpenDialog(win, {
+            filters: [{name: 'Audio Files', extensions: ['mp3', 'mp4']}],
+            properties: ['openFile', 'multiSelections']
+        });
+        if(canceled){
+            return null;
+        } else{
+            return filePaths;
+        }
+    })
+};
+
+app.whenReady().then(() => {
+    createWindow()
+});
+
+ipcMain.on('min-app', () => {
+    const win = BrowserWindow.getFocusedWindow();
+    if(win){
+        win.minimize()
+    }
+});
+
+ipcMain.on('close-app', () => {
+    app.quit()
+});

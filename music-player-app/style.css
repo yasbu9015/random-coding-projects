@@ -1,0 +1,17 @@
+/* #f6f0eb
+    #ffcad4
+    #f4acb7
+    #9d8189
+ */
+
+body {
+    background: #f6f0eb;
+    border-radius: 5px;
+    text-align: center;
+    margin: 40px;
+    image-rendering: pixelated;
+}
+
+h1 {
+    font-size: 1.5rem;
+}

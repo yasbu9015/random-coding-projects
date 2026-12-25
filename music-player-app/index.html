@@ -1,0 +1,136 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'"
+            >
+            <meta
+            http-equiv="X-Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'"
+            >
+            <title>Music Player</title> 
+    </head>
+    <body>
+        <h1>Current Song Playing:</h1>
+        <h2>Previous Song</h2>
+        <h2>Pause/Play</h2>
+        <h2>Next Song</h2>
+    </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>music player</title>
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> -->
+  <!-- <style>
+    body {
+      background: #111;
+      color: #0ff;
+      font-family: 'Press Start 2P', cursive;
+      text-align: center;
+      margin: 40px;
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    button {
+      background: #222;
+      color: #0ff;
+      font-family: 'Press Start 2P', cursive;
+      border: 4px solid #0ff;
+      padding: 12px 20px;
+      font-size: 0.7rem;
+      margin: 10px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #000;
+      transition: all 0.1s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button:hover:not(:disabled) {
+      background: #0ff;
+      color: #000;
+    }
+
+    #time {
+      margin-top: 20px;
+      font-size: 0.6rem;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+    }
+  </style> -->
+  <style>
+    body {
+        background: #f6f0eb;
+        border-radius: 5px;
+        /* text-align: center; */
+        margin: 10px;
+        image-rendering: pixelated;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        color: #9d8189;
+        position: fixed;
+        top: 0;
+    }
+    .window-controls {
+        margin-left: 260px;
+        display: flex;
+    }
+    .window-controls button{
+        background: transparent;
+        border: none;
+        padding: 5 px;
+        cursor: pointer;
+    }
+    /* .playerImg {
+        width: 250px;
+        height: 250px;
+        border: 2px solid #ffcad4;
+        background-color: #fff;
+        margin-left: 40px;
+        margin-top: 50px;
+    } */
+    /* button:hover:not(:disabled) {
+      background: #0ff;
+      color: #000;
+    } */
+  </style>
+</head>
+<body>
+    <div class="title-bar"></div>
+    <div class="drag-region"></div>
+    <div class="window-controls">
+        <button id="minBtn" title="Minimize">
+            <img src="images/min-btn.png" alt="Minimize">
+        </button>
+        <button id="closeBtn" title="Close">
+            <img src="images/close-btn.png" alt="Close">
+        </button>
+    </div>
+    <h1>music player</h1>
+    <button id="openFile">open file</button>
+    <p></p>
+    <button id="previous">prev</button>
+    <button id="playPause" disabled>play</button>
+    <button id="next">next</button>
+    <div id="time">00:00 / 00:00</div>
+    <div class="playerImg"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

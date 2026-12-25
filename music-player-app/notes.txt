@@ -1,0 +1,2 @@
+main source code inspiration: https://github.com/polidario/audio-player-electron/blob/main/index.js
+used for opening files 
