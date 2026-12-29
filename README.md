@@ -12,3 +12,5 @@ my goal is to complete one project a day starting 12/23/26 until 1/4/27
 - Day 2: (12/24/2026) -- Simple one song music player
 
 - Day 3: (12/25/2026) -- Continuation of Day 2 (Added playlist capabilities, added working previous/next buttons, added volume slider, added song progress bar, changed CSS)
+
+- Day 4-6: (12/26/2026 - 12/28/2026) -- A brief interlude to learn how to produce music on FL Studio (Follow me on SoundCloud @yosanaaaa)
