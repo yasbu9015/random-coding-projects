@@ -34,7 +34,7 @@ app.whenReady().then(() => {
     createWindow()
 });
 
-// not my work :(
+
 ipcMain.handle('dialog:openFolder', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog({
         properties: ['openDirectory']

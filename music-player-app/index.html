@@ -25,6 +25,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>music player</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
   <!-- <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> -->
   <!-- <style>
     body {
@@ -76,12 +77,15 @@
     body {
         background: #f6f0eb;
         border-radius: 5px;
+        font-family: 'Pixelify Sans', sans-serif;
         /* text-align: center; */
         margin: 10px;
         image-rendering: pixelated;
     }
 
     h1 {
+        font-family: 'Pixelify Sans', sans-serif;
+        font-weight: 300;
         font-size: 1.5rem;
         color: #9d8189;
         position: fixed;
@@ -117,7 +121,8 @@
       justify-content: center;
     }
     .progress-container {
-        height: 5px;
+        position: relative;
+        height: 3px;
         margin: 0 auto;
         width: 80%;
         background-color: #9d8189;
@@ -131,23 +136,43 @@
         background-color: #ffcad4;
         /* this is probably where i add the star... hmm... */
     }
+
+    .progress-img {
+      position: absolute;
+      top: 40%;
+      left: 0%;
+      width: 50px;
+      height: 50px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+      transition: transform 0.1s ease;
+    }
     .volume-container {
         /* flex: 1; */
         display: flex;
-        height: 7px;
+        /* flex-direction: column; */
+        height: 50px;
         margin-top: 15px;
+        margin-left: 0px;
         width: 20%;
-        align-items: center;
+        /* align-items: center; */
         gap: 6px;
+        color:#9d8189;
         justify-self: left;
     }
     .volume-container>svg {
-        height: 2rem;
+        height: 20px;
+        position: fixed;
+        top: 87%;
+        left: 9.5%;
+        z-index: 2;
     }
     #volumeControl {
       accent-color: #ffcad4;
       cursor: pointer;
       background-color: #9d8189;
+      transform: rotate(270deg);
     }
     /* .controlRow {
       display: flex;
@@ -155,9 +180,10 @@
       gap: 10px;
     } */
     .controlBtns {
-      width: 300px;
-      height: 70px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
+      position: fixed;
       justify-content: center;
       align-items: center;
       gap: 5px;
@@ -169,27 +195,23 @@
       display: block;
       justify-content: center;
       gap: 80% */
+      margin-top: 5px;
+      font-family: 'Pixelify Sans', sans-serif;
+      color: #9d8189;
       display: flex;
       flex-direction: row;
       margin-left: 5%;
-      gap: 72%;
+      gap: 70%;
       /* align-items: center; */
     }
-    /* #timeStart {
-      position: relative;
-      left: 10%;
-    }
-
-    #timeEnd {
-      position: relative;
-      right: 90%;
-    } */
 
     #openFolder {
+      border: 2px solid #ffcad4;
+      font-family: 'Pixelify Sans', sans-serif;
       background-color: #f6f0eb;
-      outline-color: #ffcad4;
-      outline-width: 2px;
-      color: #9d8189;
+      /* outline-color: #f4acb7; */
+      /* outline-width: 2px; */
+      color: #f4acb7;
     }
 
     #time {
@@ -197,9 +219,10 @@
       align-items: flex-start;
     }
 
-    button:hover:not(:disabled) {
+    /* button:hover {
       text-emphasis-color: #ffcad4;
-    }
+      color: #ffcad4;
+    } */
     /* button:hover:not(:disabled) {
       background: #0ff;
       color: #000;
@@ -224,7 +247,9 @@
     <h3 id="songArtist"></h3>
     <div class="topLine">
       <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-bar" id="progressBar">
+          <img src="images/progressStar.svg" class="progress-img" id="progressImg">
+        </div>
       </div>
       <div class = "timeRow"> 
         <div id="timeStart">00:00</div>
@@ -234,8 +259,22 @@
     <p></p>
     <!-- <div class ="controlrow"> -->
     <div class="controlBtns">
-      <div class="volume-container">
-      <svg class = "w-6 h-6 text-gray-800 dark:text-white" 
+      <p></p>
+        <button id="previous">
+          <img src="images/nextPrevBtnBetter.svg" width="50" height="50" style="transform:rotate(180deg);">
+        </button>
+        <button id="playPause">
+          <img src="images/Untitled drawing.svg" width="70" height="70">
+          <!-- <input type="image" src="Untitled drawing.svg" onclick="toggle(this);"/> -->
+        </button>
+        <button id="next">
+          <img src="images/nextPrevBtnBetter.svg" width="50" height="50" >
+        </button>
+      </div>
+    </div>
+
+    <div class="volume-container">
+        <svg class = "w-6 h-6 text-gray-800 dark:text-white"
             aria-hidden="true" 
             xmlns="http://www.w3.org/2000/svg"
             fill = "#9d8189"
@@ -255,20 +294,7 @@
                     clip-rule="evenodd" />
             </svg>
             <input type="range" id="volumeControl" />  
-    </div>
-    <p></p>
-      <button id="previous">
-        <img src="images/nextPrevBtnBetter.svg" width="50" height="50" style="transform:rotate(180deg);">
-      </button>
-      <button id="playPause">
-        <img src="images/Untitled drawing.svg" width="70" height="70">
-         <!-- <input type="image" src="Untitled drawing.svg" onclick="toggle(this);"/> -->
-      </button>
-      <button id="next">
-        <img src="images/nextPrevBtnBetter.svg" width="50" height="50" >
-      </button>
-    </div>
-    <!-- </div> -->
+      </div>
 
   <script src="app.js"></script>
 </body>

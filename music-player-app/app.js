@@ -1,7 +1,7 @@
 // const openFileBtn = document.getElementById('openFile');
 const openFolderBtn = document.getElementById('openFolder');
 const previousBtn = document.getElementById('previous');
-const playPauseBtn = document.getElementById('playPause');
+const playPauseBtn = document.querySelector('#playPause img');
 const nextBtn = document.getElementById('next');
 const timeDisplayStart = document.getElementById('timeStart');
 const timeDisplayEnd = document.getElementById('timeEnd');
@@ -12,6 +12,7 @@ const songTitle = document.getElementById('songTitle');
 const songArtist = document.getElementById('songArtist');
 const progressBar = document.getElementById('progressBar');
 const volume = document.querySelector('#volumeControl');
+const progressImg = document.getElementById('progressImg');
 
 let audio = new Audio();
 let isPlaying = false;
@@ -40,7 +41,7 @@ openFolderBtn.addEventListener('click', async () =>{
         playPauseBtn.disabled = false;
     }
 });
-// not my work :(
+
 function loadSong(index) {
   if (index < 0 || index >= songs.length) return;
   
@@ -95,18 +96,20 @@ audio.addEventListener('timeupdate', () => {
     const duration = audio.duration;
     const current = audio.currentTime;
     const progress = (current / duration) * 100;
+    progressImg.style.left = progress + '%';
     progressBar.style.width = progress + '%';
 });
 
 audio.addEventListener('play', () => {
     isPlaying = true;
-    playPauseBtn.src = '/images/pauseBtn.svg';
-
+    playPauseBtn.src = 'images/pauseBtn.svg';
+    playPauseBtn.width = 70;
+    playPauseBtn.height = 70;
 });
 
 audio.addEventListener('pause', () => {
     isPlaying = false;
-    playPauseBtn.src = '/images/Untitled drawing.svg';
+    playPauseBtn.src = 'images/Untitled drawing.svg';
 });
 
 audio.addEventListener('timeupdate', () => {

@@ -2,14 +2,9 @@ main source code inspiration: https://github.com/polidario/audio-player-electron
 used for opening files 
 
 TODO:
-- **fix volume button not correlating to actual button** DONE!!
-- **fix skipping not working when song is in progress** DONE :D
-- figure out wtf is going on with the buttons,, how to align volume with play/pause prev next buttons
+- use music-metadata to add pictures, titles, artists 
 - draw out all components on csp bruhhhh
 - connect everything in figma --> get css --> make it look nice :p
-- make play button switch to paused/play when playing
-- change colors of buttons when they are hovered/clicked
-- use music-metadata to add pictures, titles, artists 
 - include name of folder 
 
 long term todos:
