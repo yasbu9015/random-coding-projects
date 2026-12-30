@@ -3,19 +3,22 @@ const openFolderBtn = document.getElementById('openFolder');
 const previousBtn = document.getElementById('previous');
 const playPauseBtn = document.getElementById('playPause');
 const nextBtn = document.getElementById('next');
-const timeDisplay = document.getElementById('time');
+const timeDisplayStart = document.getElementById('timeStart');
+const timeDisplayEnd = document.getElementById('timeEnd');
 const minAppBtn = document.getElementById('minBtn');
 const closeAppBtn = document.getElementById('closeBtn');
 const songImg = document.getElementById('songImg');
 const songTitle = document.getElementById('songTitle');
 const songArtist = document.getElementById('songArtist');
 const progressBar = document.getElementById('progressBar');
+const volume = document.querySelector('#volumeControl');
 
 let audio = new Audio();
 let isPlaying = false;
 let isClosed = false;
 let songs = [];
 let currentSongIndex = 0;
+let togglePlayPause = true;
 
 // openFileBtn.addEventListener('click', async () => {
 //     const filePath = await window.electron.openFile();
@@ -32,7 +35,8 @@ openFolderBtn.addEventListener('click', async () =>{
     if(filePaths){
         songs = filePaths;
         loadSong(currentSongIndex);
-        timeDisplay.textContent = '00:00 / 00:00';
+        timeDisplayStart.textContent = '00:00';
+        timeDisplayEnd.textContent = '00:00';
         playPauseBtn.disabled = false;
     }
 });
@@ -54,13 +58,14 @@ minAppBtn.addEventListener('click', async () =>{
 });
 
 playPauseBtn.addEventListener('click', async () => {
-    if(isPlaying){
+    togglePlayPause = !togglePlayPause;
+    if(togglePlayPause && isPlaying){
         audio.pause();
     }else{
         audio.play();
     }
 });
-// FIX: need to make sure that it doesn't tweak out when the audio is not paused
+
 previousBtn.addEventListener('click', async () => {
     if(audio.currentTime > 3){
         audio.currentTime = 0;
@@ -72,6 +77,7 @@ previousBtn.addEventListener('click', async () => {
             currentSongIndex = 0;
         }
         loadSong(currentSongIndex);
+        audio.play();
     }
 });
 
@@ -82,6 +88,7 @@ nextBtn.addEventListener('click', async () => {
         currentSongIndex = 0;
     }
     loadSong(currentSongIndex);
+    audio.play();
 });
 
 audio.addEventListener('timeupdate', () => {
@@ -93,18 +100,20 @@ audio.addEventListener('timeupdate', () => {
 
 audio.addEventListener('play', () => {
     isPlaying = true;
-    playPauseBtn.textContent = 'pause';
+    playPauseBtn.src = '/images/pauseBtn.svg';
+
 });
 
 audio.addEventListener('pause', () => {
     isPlaying = false;
-    playPauseBtn.textContent = 'play';
+    playPauseBtn.src = '/images/Untitled drawing.svg';
 });
 
 audio.addEventListener('timeupdate', () => {
      const current = formatTime(audio.currentTime);
      const duration = formatTime(audio.duration);
-     timeDisplay.textContent = `${current} / ${duration}`;
+     timeDisplayStart.textContent = `${current}`;
+     timeDisplayEnd.textContent = `${duration}`;
 });
 
 function formatTime(seconds){
@@ -113,3 +122,7 @@ function formatTime(seconds){
     const secs = Math.floor(seconds % 60);
     return `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
 }
+
+volume.addEventListener("change", function(e) {
+    audio.volume = e.currentTarget.value / 100;
+})

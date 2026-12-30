@@ -112,6 +112,10 @@
         background-color: #fff;
         margin: 5px auto;
     }
+
+    .topLine {
+      justify-content: center;
+    }
     .progress-container {
         height: 5px;
         margin: 0 auto;
@@ -151,12 +155,50 @@
       gap: 10px;
     } */
     .controlBtns {
-      width: 50px;
-      height: 50px;
+      width: 300px;
+      height: 70px;
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 5px;
       background-color: transparent;
+    }
+    .timeRow {
+      /* width: 80%;
+      height: 20px;
+      display: block;
+      justify-content: center;
+      gap: 80% */
+      display: flex;
+      flex-direction: row;
+      margin-left: 5%;
+      gap: 72%;
+      /* align-items: center; */
+    }
+    /* #timeStart {
+      position: relative;
+      left: 10%;
+    }
+
+    #timeEnd {
+      position: relative;
+      right: 90%;
+    } */
+
+    #openFolder {
+      background-color: #f6f0eb;
+      outline-color: #ffcad4;
+      outline-width: 2px;
+      color: #9d8189;
+    }
+
+    #time {
+      color:#9d8189;
+      align-items: flex-start;
+    }
+
+    button:hover:not(:disabled) {
+      text-emphasis-color: #ffcad4;
     }
     /* button:hover:not(:disabled) {
       background: #0ff;
@@ -166,7 +208,7 @@
 </head>
 <body>
     <div class="title-bar"></div>
-    <div class="drag-region"></div>
+    <!-- <div class="drag-region"></div> -->
     <div class="window-controls">
         <button id="minBtn" title="Minimize">
             <img src="images/min-btn.png" alt="Minimize">
@@ -176,16 +218,23 @@
         </button>
     </div>
     <h1>music player</h1>
-    <button id="openFolder">open folder</button>
+    <button id="openFolder">open playlist</button>
     <div class="songImg"></div>
     <h2 id="songTitle"></h2>
     <h3 id="songArtist"></h3>
-    <div class="progress-container">
-      <div class="progress-bar" id="progressBar"></div>
+    <div class="topLine">
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class = "timeRow"> 
+        <div id="timeStart">00:00</div>
+        <div id="timeEnd">00:00</div>
+      </div>
     </div>
     <p></p>
     <!-- <div class ="controlrow"> -->
-    <div class="volume-container">
+    <div class="controlBtns">
+      <div class="volume-container">
       <svg class = "w-6 h-6 text-gray-800 dark:text-white" 
             aria-hidden="true" 
             xmlns="http://www.w3.org/2000/svg"
@@ -205,23 +254,21 @@
                       1 0-1.4 8.2 8.2 0 0 0 0-11.6 1 1 0 0 1 0-1.4Z"
                     clip-rule="evenodd" />
             </svg>
-            <input type="range" min="0" max="1" 
-                  step="0.1" value="1" id="volumeControl" />
+            <input type="range" id="volumeControl" />  
     </div>
-    <div class="controlBtns">
+    <p></p>
       <button id="previous">
-        <img src="images/prev.png" width=50 height="38">
+        <img src="images/nextPrevBtnBetter.svg" width="50" height="50" style="transform:rotate(180deg);">
       </button>
-      <button id="playPause" disabled>
-        <img src="images/playPauseBtn.png" width=64 height="48">
+      <button id="playPause">
+        <img src="images/Untitled drawing.svg" width="70" height="70">
+         <!-- <input type="image" src="Untitled drawing.svg" onclick="toggle(this);"/> -->
       </button>
       <button id="next">
-        <img src="images/next.png" width=50 height="38">
+        <img src="images/nextPrevBtnBetter.svg" width="50" height="50" >
       </button>
     </div>
     <!-- </div> -->
-
-    <div id="time">00:00 / 00:00</div>
 
   <script src="app.js"></script>
 </body>
