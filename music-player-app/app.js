@@ -131,11 +131,11 @@ function formatTime(seconds){
     const mins = Math.floor(seconds/60);
     const secs = Math.floor(seconds % 60);
     return `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
-}
+};
 
 volume.addEventListener("change", function(e) {
     audio.volume = e.currentTarget.value / 100;
-})
+});
 
 function scrollSongTitle(){
     songTitle.classList.remove('scrolling');
@@ -143,18 +143,13 @@ function scrollSongTitle(){
     if (titleContainer.scrollWidth > titleContainer.clientWidth) {
         songTitle.classList.add('scrolling');
     }
-}
+};
 
-function toggleSongEnded(){
-    const nextSongIndex = (currentSongIndex + 1) % songs.length();
-    if(audio.currentTime == audio.duration && isPlaying){
-        songEnded = true;
-        loadSong(nextSongIndex);
-    }else{
-        songEnded = false;
-        isPlaying = true;
-    }
-}
+audio.addEventListener('ended', async() =>{
+    currentSongIndex = (currentSongIndex + 1) % songs.length;
+    loadSong(currentSongIndex);
+    audio.play();
+});
 
 progressContainer?.addEventListener('click', (e) =>{
     if(e){
@@ -165,7 +160,7 @@ progressContainer?.addEventListener('click', (e) =>{
         audio.currentTime = (progress * 100) * audio.duration;
     }
 
-})
+});
 
 // window.addEventListener('load', scrollSongTitle);
 // window.addEventListener('resize', scrollSongTitle);

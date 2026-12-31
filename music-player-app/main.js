@@ -52,7 +52,7 @@ ipcMain.handle('dialog:openFolder', async () => {
 });
 
 ipcMain.handle('read-metadata', async (event, filePath) =>{
-    const {parseFile, getCover} = await import('music-metadata');
+    const {parseFile} = await import('music-metadata');
     const metadata = await parseFile(filePath);
     const {title, artist, picture} = metadata.common;
     

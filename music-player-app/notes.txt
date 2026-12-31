@@ -2,7 +2,8 @@ main source code inspiration: https://github.com/polidario/audio-player-electron
 used for opening files 
 
 TODO:
-- use music-metadata to add pictures, titles, artists 
+- figure out wtf happened to the volume slider
+- figure out wtf is happening with clicking the progress bar
 - draw out all components on csp bruhhhh
 - connect everything in figma --> get css --> make it look nice :p
 - include name of folder 
