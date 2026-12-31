@@ -13,10 +13,10 @@
     
     <div class="window-controls">
         <button id="minBtn" title="Minimize">
-            <img src="images/min-btn.png" alt="Minimize">
+            <img src="assets/min-btn.png" alt="Minimize">
         </button>
         <button id="closeBtn" title="Close">
-            <img src="images/close-btn.png" alt="Close">
+            <img src="assets/close-btn.png" alt="Close">
         </button>
     </div>
 
@@ -24,11 +24,27 @@
 
     <div class="playlistControl">
       <button id="openFolder">open playlist</button>
+      <button id="randomBtn">surprise me!</button>
       <h3 id="playlistName">playlist name</h3>
     </div>
 
     <div class="songImgBox">
-      <img src="images/songImgBox.svg" id="songImg" width="200" height="200">
+      <img src="assets/defaultCoverImages/defaultCoverPixel1.jpg" id="songImg" width="200" height="200">
+      <script type="text/javascript">
+        var images = ['assets/defaultCoverImages/defaultCoverImg1.JPG', 
+            'assets/defaultCoverImages/defaultCoverImg2.JPG',
+            'assets/defaultCoverImages/defaultCoverImg3.jpg',
+            'assets/defaultCoverImages/defaultCoverImg4.jpg',
+            'assets/defaultCoverImages/defaultCoverImg5.JPG',
+            'assets/defaultCoverImages/defaultCoverPixel1.jpg',
+            'assets/defaultCoverImages/defaultCoverPixel2.jpg'];
+        var i = 0;
+        var s = document.getElementById('songImg');
+        s.onclick = function() {
+          this.src = images[++i % images.length];
+        }
+
+      </script>
     </div>
 
     <div class = "songInfo">
@@ -41,7 +57,7 @@
     <div class="topLine">
       <div class="progress-container">
         <div class="progress-bar" id="progressBar">
-          <img src="images/progressStar.svg" class="progress-img" id="progressImg">
+          <img src="assets/progressStar.svg" class="progress-img" id="progressImg">
         </div>
       </div>
       <div class = "timeRow"> 
@@ -55,13 +71,13 @@
     <div class="controlBtns">
       <p></p>
         <button id="previous">
-          <img src="images/nextPrevBtnBetter.svg" width="50" height="50" style="transform:rotate(180deg);">
+          <img src="assets/nextPrevBtnBetter.svg" width="50" height="50" style="transform:rotate(180deg);">
         </button>
         <button id="playPause">
-          <img src="images/Untitled drawing.svg" width="70" height="70">
+          <img src="assets/Untitled drawing.svg" width="70" height="70">
         </button>
         <button id="next">
-          <img src="images/nextPrevBtnBetter.svg" width="50" height="50" >
+          <img src="assets/nextPrevBtnBetter.svg" width="50" height="50" >
         </button>
       </div>
     </div>

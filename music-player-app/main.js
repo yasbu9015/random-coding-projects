@@ -56,7 +56,7 @@ ipcMain.handle('read-metadata', async (event, filePath) =>{
     const metadata = await parseFile(filePath);
     const {title, artist, picture} = metadata.common;
     
-    let coverArt = 'images/songImgBox.svg';
+    let coverArt = 'assets/defaultCoverImages/defaultCoverPixel1.jpg';
     if(picture && picture.length>0){
         const pic = picture[0];
         const base64String = Buffer.from(pic.data).toString('base64');

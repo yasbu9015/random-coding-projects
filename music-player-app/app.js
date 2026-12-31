@@ -13,28 +13,54 @@ const progressBar = document.querySelector('#progressBar');
 const volume = document.querySelector('#volumeControl');
 const progressImg = document.getElementById('progressImg');
 const titleContainer = document.getElementById('titleContainer');
-const progressContainer = document.querySelector('#progress-container');
+const progressContainer = document.getElementById('progress-container');
 const playlistName = document.getElementById('playlistName');
+const randomBtn = document.getElementById('randomBtn');
 
 let audio = new Audio();
 let isPlaying = false;
 let isClosed = false;
 let songs = [];
+let prevSongs = [];
 let currentSongIndex = 0;
+let previousSongIndex = -1;
 let togglePlayPause = true;
 let songEnded = false;
+let isRandom = false;
+// let images = ['assets/defaultCoverImages/defaultCoverImage1.jpg', 
+//             'assets/defaultCoverImages/defaultCoverPixel1.jpg',
+//             'assets/defaultCoverImages/defaultCoverPixel2.jpg'];
+
+randomBtn.addEventListener('click', async() =>{
+    isRandom = !(isRandom);
+    if(isRandom){
+        randomBtn.textContent = 'no more surprises..';
+    }else{
+        randomBtn.textContent = 'surprise me!';
+    }
+})
+
 
 openFolderBtn.addEventListener('click', async () =>{
     const filePaths = await window.electron.openFolder();
     playlistName.textContent = filePaths[0].split(/\\/g).slice(-2, -1);
     if(filePaths){
         songs = filePaths;
+        currentSongIndex = 0;
         loadSong(currentSongIndex);
         timeDisplayStart.textContent = '00:00';
         timeDisplayEnd.textContent = '00:00';
         playPauseBtn.disabled = false;
     }
 });
+
+// songImg.addEventListener('click', async () => {
+//     const imagesIndex = 0;
+//     songImg.onclick = function () {
+//         this.src = images[++ imagesIndex % images.length];
+//     }
+// })
+
 
 async function loadSong(index) {
   if (index < 0 || index >= songs.length) return;
@@ -49,7 +75,7 @@ async function loadSong(index) {
   if(info.coverArt){
     songImg.src = info.coverArt;
   }else{
-    songImg.src = 'images/songImgBox.svg';
+    songImg.src = 'assets/defaultCoverImages/defaultCoverPixel1.jpg';
   }
   requestAnimationFrame(() => {
     scrollSongTitle();
@@ -78,20 +104,27 @@ previousBtn.addEventListener('click', async () => {
     if(audio.currentTime > 3){
         audio.currentTime = 0;
         audio.play();
-    }
-    else{ 
-        currentSongIndex--;
-        if(currentSongIndex < 0){
-            currentSongIndex = 0;
+    }else{
+        if(prevSongs.length > 0){
+            previousSongIndex = prevSongs.pop()
+            loadSong(previousSongIndex);
+            audio.play();
+        }else{
+            loadSong(currentSongIndex);
+            audio.play();
         }
-        loadSong(currentSongIndex);
-        audio.play();
     }
 });
 
 
 nextBtn.addEventListener('click', async () => {
-    currentSongIndex++;
+    prevSongs.push(currentSongIndex);
+    previousSongIndex = currentSongIndex;
+    if(isRandom){
+        currentSongIndex = Math.floor(Math.random() * songs.length);
+    }else{
+        currentSongIndex = (currentSongIndex + 1) % songs.length;
+    }
     if(currentSongIndex > songs.length){
         currentSongIndex = 0;
     }
@@ -109,21 +142,21 @@ audio.addEventListener('timeupdate', () => {
 
 audio.addEventListener('play', () => {
     isPlaying = true;
-    playPauseBtn.src = 'images/pauseBtn.svg';
+    playPauseBtn.src = 'assets/pauseBtn.svg';
     playPauseBtn.width = 70;
     playPauseBtn.height = 70;
 });
 
 audio.addEventListener('pause', () => {
     isPlaying = false;
-    playPauseBtn.src = 'images/Untitled drawing.svg';
+    playPauseBtn.src = 'assets/Untitled drawing.svg';
 });
 
 audio.addEventListener('timeupdate', () => {
-     const current = formatTime(audio.currentTime);
-     const duration = formatTime(audio.duration);
-     timeDisplayStart.textContent = `${current}`;
-     timeDisplayEnd.textContent = `${duration}`;
+    const current = formatTime(audio.currentTime);
+    const duration = formatTime(audio.duration);
+    timeDisplayStart.textContent = `${current}`;
+    timeDisplayEnd.textContent = `${duration}`;
 });
 
 function formatTime(seconds){
@@ -146,21 +179,16 @@ function scrollSongTitle(){
 };
 
 audio.addEventListener('ended', async() =>{
-    currentSongIndex = (currentSongIndex + 1) % songs.length;
+    currentSongIndex = (Math.floor(Math.random() * songs.length));
     loadSong(currentSongIndex);
     audio.play();
 });
 
-progressContainer?.addEventListener('click', (e) =>{
-    if(e){
-        const rect = progressContainer.getBoundingClientRect();
-        const clickPos = (e.clientX - rect.left);
-        const progress = clickPos / rect.length;
-        progressBar.style.width = `${progress}`;
-        audio.currentTime = (progress * 100) * audio.duration;
-    }
+// progressContainer.addEventListener('click', (e) =>{
+//     const rect = progressContainer.getBoundingClientRect();
+//     const clickPos = (e.clientX - rect.left);
+//     const progress = clickPos / rect.length;
+//     progressBar.style.width = `${progress}`;
+//     audio.currentTime = (progress * 100) * audio.duration;
 
-});
-
-// window.addEventListener('load', scrollSongTitle);
-// window.addEventListener('resize', scrollSongTitle);
+// });
