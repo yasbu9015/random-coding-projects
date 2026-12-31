@@ -1,237 +1,16 @@
-<!-- <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta
-            http-equiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self'"
-            >
-            <meta
-            http-equiv="X-Content-Security-Policy"
-            content="default-src 'self'; script-src 'self'"
-            >
-            <title>Music Player</title> 
-    </head>
-    <body>
-        <h1>Current Song Playing:</h1>
-        <h2>Previous Song</h2>
-        <h2>Pause/Play</h2>
-        <h2>Next Song</h2>
-    </body>
-</html> -->
-
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <title>music player</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> -->
-  <!-- <style>
-    body {
-      background: #111;
-      color: #0ff;
-      font-family: 'Press Start 2P', cursive;
-      text-align: center;
-      margin: 40px;
-      image-rendering: pixelated;
-    }
-
-    h1 {
-      font-size: 1.2rem;
-      margin-bottom: 40px;
-      text-shadow: 2px 2px 0 #000;
-    }
-
-    button {
-      background: #222;
-      color: #0ff;
-      font-family: 'Press Start 2P', cursive;
-      border: 4px solid #0ff;
-      padding: 12px 20px;
-      font-size: 0.7rem;
-      margin: 10px;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 #000;
-      transition: all 0.1s ease;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    button:hover:not(:disabled) {
-      background: #0ff;
-      color: #000;
-    }
-
-    #time {
-      margin-top: 20px;
-      font-size: 0.6rem;
-      color: #fff;
-      text-shadow: 1px 1px 0 #000;
-    }
-  </style> -->
-  <style>
-    body {
-        background: #f6f0eb;
-        border-radius: 5px;
-        font-family: 'Pixelify Sans', sans-serif;
-        /* text-align: center; */
-        margin: 10px;
-        image-rendering: pixelated;
-    }
-
-    h1 {
-        font-family: 'Pixelify Sans', sans-serif;
-        font-weight: 300;
-        font-size: 1.5rem;
-        color: #9d8189;
-        position: fixed;
-        margin: 5px;
-        top: 0;
-    }
-    .window-controls {
-        margin-left: 260px;
-        display: flex;
-    }
-    .window-controls button{
-        background: transparent;
-        border: none;
-        padding: 5 px;
-        cursor: pointer;
-    }
-
-    .controlBtns button{
-      background: transparent;
-      border:none;
-      cursor: pointer;
-      margin: 0 auto;
-    }
-    .songImg {
-        width: 250px;
-        height: 250px;
-        border: 2px solid #ffcad4;
-        background-color: #fff;
-        margin: 5px auto;
-    }
-
-    .topLine {
-      justify-content: center;
-    }
-    .progress-container {
-        position: relative;
-        height: 3px;
-        margin: 0 auto;
-        width: 80%;
-        background-color: #9d8189;
-    }
-    .progress-bar, input[type="range"] {
-          width: 100%;
-          height: 100%;
-    }
-
-    .progress-bar {
-        background-color: #ffcad4;
-        /* this is probably where i add the star... hmm... */
-    }
-
-    .progress-img {
-      position: absolute;
-      top: 40%;
-      left: 0%;
-      width: 50px;
-      height: 50px;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      user-select: none;
-      transition: transform 0.1s ease;
-    }
-    .volume-container {
-        /* flex: 1; */
-        display: flex;
-        /* flex-direction: column; */
-        height: 50px;
-        margin-top: 15px;
-        margin-left: 0px;
-        width: 20%;
-        /* align-items: center; */
-        gap: 6px;
-        color:#9d8189;
-        justify-self: left;
-    }
-    .volume-container>svg {
-        height: 20px;
-        position: fixed;
-        top: 87%;
-        left: 9.5%;
-        z-index: 2;
-    }
-    #volumeControl {
-      accent-color: #ffcad4;
-      cursor: pointer;
-      background-color: #9d8189;
-      transform: rotate(270deg);
-    }
-    /* .controlRow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    } */
-    .controlBtns {
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      position: fixed;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      background-color: transparent;
-    }
-    .timeRow {
-      /* width: 80%;
-      height: 20px;
-      display: block;
-      justify-content: center;
-      gap: 80% */
-      margin-top: 5px;
-      font-family: 'Pixelify Sans', sans-serif;
-      color: #9d8189;
-      display: flex;
-      flex-direction: row;
-      margin-left: 5%;
-      gap: 70%;
-      /* align-items: center; */
-    }
-
-    #openFolder {
-      border: 2px solid #ffcad4;
-      font-family: 'Pixelify Sans', sans-serif;
-      background-color: #f6f0eb;
-      /* outline-color: #f4acb7; */
-      /* outline-width: 2px; */
-      color: #f4acb7;
-    }
-
-    #time {
-      color:#9d8189;
-      align-items: flex-start;
-    }
-
-    /* button:hover {
-      text-emphasis-color: #ffcad4;
-      color: #ffcad4;
-    } */
-    /* button:hover:not(:disabled) {
-      background: #0ff;
-      color: #000;
-    } */
-  </style>
+  <title>music player :3</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="title-bar"></div>
-    <!-- <div class="drag-region"></div> -->
+    
     <div class="window-controls">
         <button id="minBtn" title="Minimize">
             <img src="images/min-btn.png" alt="Minimize">
@@ -240,11 +19,25 @@
             <img src="images/close-btn.png" alt="Close">
         </button>
     </div>
+
     <h1>music player</h1>
-    <button id="openFolder">open playlist</button>
-    <div class="songImg"></div>
-    <h2 id="songTitle"></h2>
-    <h3 id="songArtist"></h3>
+
+    <div class="playlistControl">
+      <button id="openFolder">open playlist</button>
+      <h3 id="playlistName">playlist name</h3>
+    </div>
+
+    <div class="songImgBox">
+      <img src="images/songImgBox.svg" id="songImg" width="200" height="200">
+    </div>
+
+    <div class = "songInfo">
+        <div class="marquee-container" id="titleContainer">
+          <span class="marquee-text" id="songTitle">Unknown Title</span>
+        </div>
+        <h3 id="songArtist">Unknown Artist</h3>
+    </div>
+
     <div class="topLine">
       <div class="progress-container">
         <div class="progress-bar" id="progressBar">
@@ -256,8 +49,9 @@
         <div id="timeEnd">00:00</div>
       </div>
     </div>
+
     <p></p>
-    <!-- <div class ="controlrow"> -->
+
     <div class="controlBtns">
       <p></p>
         <button id="previous">
@@ -265,7 +59,6 @@
         </button>
         <button id="playPause">
           <img src="images/Untitled drawing.svg" width="70" height="70">
-          <!-- <input type="image" src="Untitled drawing.svg" onclick="toggle(this);"/> -->
         </button>
         <button id="next">
           <img src="images/nextPrevBtnBetter.svg" width="50" height="50" >
@@ -292,10 +85,12 @@
                       0 0 1 0 14.4 1 1 0 0 1-1.4 0 1 1 0 0 
                       1 0-1.4 8.2 8.2 0 0 0 0-11.6 1 1 0 0 1 0-1.4Z"
                     clip-rule="evenodd" />
-            </svg>
-            <input type="range" id="volumeControl" />  
-      </div>
+          </svg>
+      <input type="range" id="volumeControl" />  
+    </div>
 
   <script src="app.js"></script>
+
 </body>
+
 </html>

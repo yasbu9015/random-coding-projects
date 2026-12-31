@@ -1,4 +1,3 @@
-// const openFileBtn = document.getElementById('openFile');
 const openFolderBtn = document.getElementById('openFolder');
 const previousBtn = document.getElementById('previous');
 const playPauseBtn = document.querySelector('#playPause img');
@@ -10,9 +9,12 @@ const closeAppBtn = document.getElementById('closeBtn');
 const songImg = document.getElementById('songImg');
 const songTitle = document.getElementById('songTitle');
 const songArtist = document.getElementById('songArtist');
-const progressBar = document.getElementById('progressBar');
+const progressBar = document.querySelector('#progressBar');
 const volume = document.querySelector('#volumeControl');
 const progressImg = document.getElementById('progressImg');
+const titleContainer = document.getElementById('titleContainer');
+const progressContainer = document.querySelector('#progress-container');
+const playlistName = document.getElementById('playlistName');
 
 let audio = new Audio();
 let isPlaying = false;
@@ -20,19 +22,11 @@ let isClosed = false;
 let songs = [];
 let currentSongIndex = 0;
 let togglePlayPause = true;
-
-// openFileBtn.addEventListener('click', async () => {
-//     const filePath = await window.electron.openFile();
-//     if(filePath){
-//         audio.src = filePath;
-//         audio.load();
-//         playPauseBtn.disabled = false;
-//         timeDisplay.textContent = '00:00 / 00:00';
-//     }
-// });
+let songEnded = false;
 
 openFolderBtn.addEventListener('click', async () =>{
     const filePaths = await window.electron.openFolder();
+    playlistName.textContent = filePaths[0].split(/\\/g).slice(-2, -1);
     if(filePaths){
         songs = filePaths;
         loadSong(currentSongIndex);
@@ -42,13 +36,26 @@ openFolderBtn.addEventListener('click', async () =>{
     }
 });
 
-function loadSong(index) {
+async function loadSong(index) {
   if (index < 0 || index >= songs.length) return;
   
   const filePath = songs[index].replace(/\\/g, '/');
   audio.src = `file://${filePath}`;
   audio.load();
-}
+
+  const info = await window.electron.readMetaData(filePath);
+  songArtist.textContent = info.artist;
+  songTitle.textContent = info.title;
+  if(info.coverArt){
+    songImg.src = info.coverArt;
+  }else{
+    songImg.src = 'images/songImgBox.svg';
+  }
+  requestAnimationFrame(() => {
+    scrollSongTitle();
+  });
+  
+};
 
 closeAppBtn.addEventListener('click', async () =>{
     window.electron.closeApp();
@@ -129,3 +136,36 @@ function formatTime(seconds){
 volume.addEventListener("change", function(e) {
     audio.volume = e.currentTarget.value / 100;
 })
+
+function scrollSongTitle(){
+    songTitle.classList.remove('scrolling');
+
+    if (titleContainer.scrollWidth > titleContainer.clientWidth) {
+        songTitle.classList.add('scrolling');
+    }
+}
+
+function toggleSongEnded(){
+    const nextSongIndex = (currentSongIndex + 1) % songs.length();
+    if(audio.currentTime == audio.duration && isPlaying){
+        songEnded = true;
+        loadSong(nextSongIndex);
+    }else{
+        songEnded = false;
+        isPlaying = true;
+    }
+}
+
+progressContainer?.addEventListener('click', (e) =>{
+    if(e){
+        const rect = progressContainer.getBoundingClientRect();
+        const clickPos = (e.clientX - rect.left);
+        const progress = clickPos / rect.length;
+        progressBar.style.width = `${progress}`;
+        audio.currentTime = (progress * 100) * audio.duration;
+    }
+
+})
+
+// window.addEventListener('load', scrollSongTitle);
+// window.addEventListener('resize', scrollSongTitle);

@@ -16,10 +16,10 @@ const createWindow = () => {
     })
 
    win.loadFile('index.html')
-   win.removeMenu() // gets rid of menu bar in popout
+//    win.removeMenu() // gets rid of menu bar in popout
    ipcMain.handle('dialog:openFile', async () => {
         const {canceled, filePaths} = await dialog.showOpenDialog(win, {
-            filters: [{name: 'Audio Files', extensions: ['mp3', 'mp4']}],
+            filters: [{name: 'Audio Files', extensions: ['mp3', 'm4a', 'wav']}],
             properties: ['openFile', 'multiSelections']
         });
         if(canceled){
@@ -45,10 +45,29 @@ ipcMain.handle('dialog:openFolder', async () => {
     const folderPath = filePaths[0];
     const files = fs.readdirSync(folderPath);
 
-    const audioExtensions = ['.mp3', '.m4a'];
+    const audioExtensions = ['.mp3', '.m4a', '.wav'];
     return files
         .filter(file => audioExtensions.includes(path.extname(file).toLowerCase()))
         .map(file => path.join(folderPath, file));
+});
+
+ipcMain.handle('read-metadata', async (event, filePath) =>{
+    const {parseFile, getCover} = await import('music-metadata');
+    const metadata = await parseFile(filePath);
+    const {title, artist, picture} = metadata.common;
+    
+    let coverArt = 'images/songImgBox.svg';
+    if(picture && picture.length>0){
+        const pic = picture[0];
+        const base64String = Buffer.from(pic.data).toString('base64');
+        coverArt = `data:${pic.format};base64,${base64String}`;
+    }
+
+    return {
+    title: title || path.basename(filePath).slice(0, -4),
+    artist: artist || 'Unknown Artist',
+    coverArt
+    };
 });
 
 ipcMain.on('min-app', () => {

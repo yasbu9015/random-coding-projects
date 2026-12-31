@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld('electron', {
     minApp: () => ipcRenderer.send('min-app'),
     closeApp: () => ipcRenderer.send('close-app'),
     openFolder: () => ipcRenderer.invoke('dialog:openFolder'),
+    readMetaData: (filePath) => ipcRenderer.invoke('read-metadata', filePath),
 });
 
