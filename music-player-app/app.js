@@ -75,7 +75,7 @@ async function loadSong(index) {
   if(info.coverArt){
     songImg.src = info.coverArt;
   }else{
-    songImg.src = 'assets/defaultCoverImages/defaultCoverPixel1.jpg';
+    songImg.src = 'assets/defaultCoverImages/defaultCoverPixel1.png';
   }
   requestAnimationFrame(() => {
     scrollSongTitle();
